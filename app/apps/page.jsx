@@ -7,7 +7,7 @@ import Image from "next/image";
 import { ViewTransition } from "react";
 
 export const metadata = {
-  description: "iOS apps and games I've built, and how they work under the hood.",
+  description: "Apps and games I've built, and how they work under the hood.",
   title: "Apps & games",
 };
 
@@ -15,7 +15,7 @@ export default function Apps() {
   return (
     <div className="w-full">
       <TitleDescription
-        description="iOS apps and games I've built, and how they work under the hood."
+        description="Apps and games I've built, and how they work under the hood."
         morph="apps-title"
         title="Apps & games"
       />
@@ -81,9 +81,16 @@ function AppEntry({ app }) {
             {app.kind} · {app.platforms}
           </p>
           <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            <ExternalLink href={app.appStore} name={`${app.name} on the App Store`}>
-              App Store
-            </ExternalLink>
+            {app.appStore && (
+              <ExternalLink href={app.appStore} name={`${app.name} on the App Store`}>
+                App Store
+              </ExternalLink>
+            )}
+            {app.webApp && (
+              <ExternalLink href={app.webApp} name={`${app.name} web app`}>
+                Web app
+              </ExternalLink>
+            )}
             <ExternalLink href={app.website} name={`${app.name} website`}>
               {new URL(app.website).hostname}
             </ExternalLink>
